@@ -1097,7 +1097,9 @@ describe('ChannelService', () => {
 
     expect(channels.find((c) => c.cid === channel.cid)).toBeUndefined();
     expect(service.setAsActiveChannel).not.toHaveBeenCalled();
-    expect(channel.stopWatching).toHaveBeenCalledWith();
+    // The backend stops watching the channel on member removal, a client-side call would fail with 403
+    expect(channel.stopWatching).not.toHaveBeenCalled();
+    expect(service['channelSubscriptions'][channel.cid]).toBeUndefined();
 
     // Check that new messages won't readd the channel to the list
     (channel as MockChannel).handleEvent('message.new', {
