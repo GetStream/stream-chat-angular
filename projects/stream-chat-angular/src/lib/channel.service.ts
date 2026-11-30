@@ -1298,11 +1298,15 @@ export class ChannelService {
     }
   }
 
-  private stopWatchingChannel(cid: string) {
+  private unsubscribeFromChannelEvents(cid: string) {
     if (this.channelSubscriptions[cid]) {
       this.channelSubscriptions[cid]();
       delete this.channelSubscriptions[cid];
     }
+  }
+
+  private stopWatchingChannel(cid: string) {
+    this.unsubscribeFromChannelEvents(cid);
     void this.chatClientService.chatClient.channelManager
       .get(cid)
       ?.stopWatching()
@@ -1595,7 +1599,9 @@ export class ChannelService {
   private handleRemovedFromChannelNotification(clientEvent: ClientEvent) {
     const channel = this.getEventChannel(clientEvent.event);
     if (channel) {
-      this.removeChannel(channel.cid, true);
+      // The backend stops watching the channel when a member is removed, calling stopWatching would fail with 403
+      this.unsubscribeFromChannelEvents(channel.cid);
+      this.removeChannel(channel.cid, false);
     }
   }
 
