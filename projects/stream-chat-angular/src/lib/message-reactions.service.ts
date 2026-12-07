@@ -5,7 +5,7 @@ import { ChatClientService } from './chat-client.service';
 import { NotificationService } from './notification.service';
 
 /**
- * The `MessageReactionsService` provides customization options to message [reactions](/chat/docs/javascript/send-reaction/).
+ * The `MessageReactionsService` provides customization options to message [reactions](/docs/chat/javascript/send-reaction/).
  *
  */
 @Injectable({
@@ -13,9 +13,9 @@ import { NotificationService } from './notification.service';
 })
 export class MessageReactionsService {
   /**
-   * The enabled [reactions](/chat/docs/javascript/send-reaction/) and the associated emoji
+   * The enabled [reactions](/docs/chat/javascript/send-reaction/) and the associated emoji
    *
-   * You can provide any string as a reaction. The emoji can be provided as a string, if you want to use custom images for reactions you have to provide a [custom reactions UI](/chat/docs/sdk/angular/services/CustomTemplatesService/#messagereactionstemplate)
+   * You can provide any string as a reaction. The emoji can be provided as a string, if you want to use custom images for reactions you have to provide a [custom reactions UI](/docs/chat/sdk/angular/services/CustomTemplatesService/#messagereactionstemplate)
    */
   reactions$ = new BehaviorSubject<{ [key in MessageReactionType]: string }>({
     haha: '😂',
@@ -25,9 +25,9 @@ export class MessageReactionsService {
     wow: '😮',
   });
   /**
-   * By default the [`MessageReactionsComponent`](/chat/docs/sdk/angular/components/MessageReactionsComponent/) will display the reacting users when a reaction is clicked. You can override this with your own UI by providing a custom event handler.
+   * By default the [`MessageReactionsComponent`](/docs/chat/sdk/angular/components/MessageReactionsComponent/) will display the reacting users when a reaction is clicked. You can override this with your own UI by providing a custom event handler.
    *
-   * The event handler can retrieve all reactions of a message using the [`messageReactionsService.queryReactions()`](/chat/docs/sdk/angular/services/MessageReactionsService/#queryreactions)
+   * The event handler can retrieve all reactions of a message using the [`messageReactionsService.queryReactions()`](/docs/chat/sdk/angular/services/MessageReactionsService/#queryreactions)
    */
   customReactionClickHandler?: (details: MessageReactionClickDetails) => void;
 
@@ -51,7 +51,7 @@ export class MessageReactionsService {
   }
 
   /**
-   * Query reactions of a specific message, more info in the [API documentation](/chat/docs/javascript/send-reaction/#querying-reactions)
+   * Query reactions of a specific message, more info in the [API documentation](/docs/chat/javascript/send-reaction/#querying-reactions)
    * @param messageId
    * @param type
    * @param next

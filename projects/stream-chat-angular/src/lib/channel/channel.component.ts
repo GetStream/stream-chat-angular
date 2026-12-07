@@ -6,7 +6,7 @@ import { ThemeService } from '../theme.service';
 import { CustomTemplatesService } from '../custom-templates.service';
 
 /**
- * The `Channel` component is a container component that displays the [`ChannelHeader`](/chat/docs/sdk/angular/components/ChannelHeaderComponent/), [`MessageList`](/chat/docs/sdk/angular/components/MessageListComponent), [`NotificationList`](/chat/docs/sdk/angular/components/NotificationListComponent/) and [`MessageInput`](/chat/docs/sdk/angular/components/MessageInputComponent/) components. You can also provide the [`Thread`](/chat/docs/sdk/angular/components/ThreadComponent/) component to use message [threads](/chat/docs/javascript/threads/).
+ * The `Channel` component is a container component that displays the [`ChannelHeader`](/docs/chat/sdk/angular/components/ChannelHeaderComponent/), [`MessageList`](/docs/chat/sdk/angular/components/MessageListComponent), [`NotificationList`](/docs/chat/sdk/angular/components/NotificationListComponent/) and [`MessageInput`](/docs/chat/sdk/angular/components/MessageInputComponent/) components. You can also provide the [`Thread`](/docs/chat/sdk/angular/components/ThreadComponent/) component to use message [threads](/docs/chat/javascript/threads/).
  */
 @Component({
   selector: 'stream-channel',

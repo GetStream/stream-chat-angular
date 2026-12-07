@@ -11,8 +11,8 @@
 - [Register](https://getstream.io/chat/trial/) to get an API key for Stream Chat
 - [Angular Chat Tutorial](https://getstream.io/chat/sdk/angular/tutorial/)
 - [Demo Apps](https://getstream.io/chat/demos/)
-- [Docs](https://getstream.io/chat/docs/sdk/angular/v8/)
-- [Upgrade guide to v8](https://getstream.io/chat/docs/sdk/angular/v8/basics/upgrade-to-v8/)
+- [Docs](https://getstream.io/docs/chat/sdk/angular/)
+- [Upgrade guide to v8](https://getstream.io/docs/chat/sdk/angular/basics/upgrade-to-v8/)
 - [Chat UI Kit](https://getstream.io/chat/ui-kit/)
 
 With our component library, you can build a variety of chat use cases, including:
@@ -33,9 +33,9 @@ For complete pricing and details visit our [Chat Pricing Page](https://getstream
 
 ## Docs
 
-The [docs](https://getstream.io/chat/docs/sdk/angular/v8/) provide a brief description about the components and services in the library.
+The [docs](https://getstream.io/docs/chat/sdk/angular/) provide a brief description about the components and services in the library.
 
-The Angular library is created using the [stream-chat-js](https://github.com/getstream/stream-chat-js) library. For the most common use cases our services should give a nice abstraction over this library, however you might need it for more advanced customization, the [documentation](https://getstream.io/chat/docs/javascript/) is on our website.
+The Angular library is created using the [stream-chat-js](https://github.com/getstream/stream-chat-js) library. For the most common use cases our services should give a nice abstraction over this library, however you might need it for more advanced customization, the [documentation](https://getstream.io/docs/chat/javascript/) is on our website.
 
 ## Contributing
 
@@ -52,7 +52,7 @@ Check out our current openings and apply via [Stream's website](https://getstrea
 
 ### Install with NPM
 
-> v8 is built on [`stream-chat`](https://github.com/getstream/stream-chat-js) v10. If you are upgrading from v7, follow the [upgrade guide](https://getstream.io/chat/docs/sdk/angular/v8/basics/upgrade-to-v8/).
+> v8 is built on [`stream-chat`](https://github.com/getstream/stream-chat-js) v10. If you are upgrading from v7, follow the [upgrade guide](https://getstream.io/docs/chat/sdk/angular/basics/upgrade-to-v8/).
 
 Supported Angular versions: **Angular 17-22**
 
