@@ -10,6 +10,8 @@
 
 - [Register](https://getstream.io/chat/trial/) to get an API key for Stream Chat
 - [Angular Chat Tutorial](https://getstream.io/chat/sdk/angular/tutorial/)
+- [AI Agent Skills](https://getstream.io/agent-skills/docs/skills/stream/) for Claude Code, Cursor, and Codex
+- [MCP Server](https://mcp.getstream.io/mcp)
 - [Docs](https://getstream.io/chat/docs/sdk/angular/v8/)
 - [Upgrade guide to v8](https://getstream.io/chat/docs/sdk/angular/v8/basics/upgrade-to-v8/)
 - [Chat UI Kit](https://getstream.io/chat/ui-kit/)
