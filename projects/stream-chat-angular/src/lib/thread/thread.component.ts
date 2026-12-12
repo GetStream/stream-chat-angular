@@ -8,7 +8,7 @@ import { getChannelDisplayText } from '../get-channel-display-text';
 import { ThreadHeaderContext } from '../types';
 
 /**
- * The `Thread` component represents a [message thread](/chat/docs/javascript/threads/), it is a container component that displays a thread with a header, [`MessageList`](/chat/docs/sdk/angular/components/MessageListComponent) and [`MessageInput`](/chat/docs/sdk/angular/components/MessageInputComponent/) components.
+ * The `Thread` component represents a [message thread](/docs/chat/javascript/threads/), it is a container component that displays a thread with a header, [`MessageList`](/docs/chat/sdk/angular/components/MessageListComponent) and [`MessageInput`](/docs/chat/sdk/angular/components/MessageInputComponent/) components.
  */
 @Component({
   selector: 'stream-thread',

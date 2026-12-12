@@ -267,7 +267,7 @@ export type MessageReactionsContext = {
   messageId: string | undefined;
   /** @deprecated use `messageReactionGroups` */
   messageReactionCounts: { [key in MessageReactionType]?: number };
-  /** @deprecated you can fetch the reactions using [`chatService.chatClient.queryReactions()`](/chat/docs/javascript/send-reaction/#querying-reactions) */
+  /** @deprecated you can fetch the reactions using [`chatService.chatClient.queryReactions()`](/docs/chat/javascript/send-reaction/#querying-reactions) */
   latestReactions: ReactionResponse[];
   ownReactions: ReactionResponse[];
   messageReactionGroups: {
