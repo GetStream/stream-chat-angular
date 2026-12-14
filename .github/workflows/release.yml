@@ -54,7 +54,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx semantic-release ${{ inputs.dry_run && '--dry-run' || '' }}
-  # Pilot of CHA-7859: a CycloneDX SBOM on the GitHub release. It must not hold up a release yet.
   # A job of its own, so that the SBOM tool runs without the npm publishing permission.
   sbom:
     name: Attach the SBOM
@@ -82,25 +81,21 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
-      - name: Generate the SBOM
+      - name: Check the version
         if: steps.release.outputs.tag != ''
         env:
           TAG: ${{ steps.release.outputs.tag }}
-        run: |
-          # The library is not an npm workspace: its dependencies are locked in the root
-          # package-lock.json, with the sample app's. npm reduces a copy of that lockfile to the
-          # library's own package.json, keeping the locked versions, so the SBOM lists only what it ships.
-          project="$RUNNER_TEMP/sbom-project"
-          mkdir "$project"
-          cp projects/stream-chat-angular/package.json package-lock.json "$project"
-          test "$(node -p "require('$project/package.json').version")" = "${TAG#v}"
-          cd "$project"
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --package-lock-only --omit dev --omit peer \
-            --spec-version 1.6 --mc-type library --output-file "$RUNNER_TEMP/stream-chat-angular-${TAG#v}.cdx.json"
+        run: test "$(node -p 'require("./projects/stream-chat-angular/package.json").version')" = "${TAG#v}"
+      - name: Generate the SBOM
+        id: sbom
+        if: steps.release.outputs.tag != ''
+        uses: GetStream/stream-actions-js/sbom@eb117bdbdfd0561e62408684c2fd37b2aacfe866 # main
+        with:
+          packages: projects/stream-chat-angular
       - name: Upload the SBOM
         if: steps.release.outputs.tag != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.release.outputs.tag }}
-        run: gh release upload "$TAG" "$RUNNER_TEMP/stream-chat-angular-${TAG#v}.cdx.json" --repo "$GITHUB_REPOSITORY" --clobber
+          SBOM: ${{ steps.sbom.outputs.directory }}
+        run: gh release upload "$TAG" "$SBOM"/*.cdx.json --repo "$GITHUB_REPOSITORY" --clobber
