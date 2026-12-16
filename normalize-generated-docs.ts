@@ -66,7 +66,7 @@ const normalizeGenericTypes = (line: string) => {
 };
 
 // v8 is the latest version, its docs are served from the unversioned URL (the same URL the links in the source code use)
-const docsBaseUrl = '/chat/docs/sdk/angular';
+const docsBaseUrl = '/docs/chat/sdk/angular';
 
 const normalizeLinks = (line: string) =>
   line

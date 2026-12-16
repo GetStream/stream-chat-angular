@@ -55,7 +55,7 @@ import { VoiceRecorderService } from './voice-recorder.service';
 import { AudioRecorderService } from '../voice-recorder/audio-recorder.service';
 
 /**
- * The `MessageInput` component displays an input where users can type their messages and upload files, and sends the message to the active channel. The component can be used to compose new messages or update existing ones. To send messages, the chat user needs to have the necessary [channel capability](/chat/docs/node/chat-permission-policies/).
+ * The `MessageInput` component displays an input where users can type their messages and upload files, and sends the message to the active channel. The component can be used to compose new messages or update existing ones. To send messages, the chat user needs to have the necessary [channel capability](/docs/chat/node/chat-permission-policies/).
  */
 @Component({
   selector: 'stream-message-input',
@@ -67,23 +67,23 @@ export class MessageInputComponent
   implements OnInit, OnChanges, OnDestroy, AfterViewInit
 {
   /**
-   * If file upload is enabled, the user can open a file selector from the input. Please note that the user also needs to have the necessary [channel capability](/chat/docs/node/chat-permission-policies/). If no value is provided, it is set from the [`MessageInputConfigService`](/chat/docs/sdk/angular/services/MessageInputConfigService/).
+   * If file upload is enabled, the user can open a file selector from the input. Please note that the user also needs to have the necessary [channel capability](/docs/chat/node/chat-permission-policies/). If no value is provided, it is set from the [`MessageInputConfigService`](/docs/chat/sdk/angular/services/MessageInputConfigService/).
    */
   @Input() isFileUploadEnabled: boolean | undefined;
   /**
-   * If true, users can mention other users in messages. You also [need to use the `AutocompleteTextarea`](/chat/docs/sdk/angular/concepts/opt-in-architecture/) for this feature to work. If no value is provided, it is set from the [`MessageInputConfigService`](/chat/docs/sdk/angular/services/MessageInputConfigService/).
+   * If true, users can mention other users in messages. You also [need to use the `AutocompleteTextarea`](/docs/chat/sdk/angular/concepts/opt-in-architecture/) for this feature to work. If no value is provided, it is set from the [`MessageInputConfigService`](/docs/chat/sdk/angular/services/MessageInputConfigService/).
    */
   @Input() areMentionsEnabled: boolean | undefined;
   /**
-   * The scope for user mentions, either members of the current channel of members of the application. If no value is provided, it is set from the [`MessageInputConfigService`](/chat/docs/sdk/angular/services/MessageInputConfigService/).
+   * The scope for user mentions, either members of the current channel of members of the application. If no value is provided, it is set from the [`MessageInputConfigService`](/docs/chat/sdk/angular/services/MessageInputConfigService/).
    */
   @Input() mentionScope: 'channel' | 'application' | undefined;
   /**
-   * Determines if the message is being dispalyed in a channel or in a [thread](/chat/docs/javascript/threads/).
+   * Determines if the message is being dispalyed in a channel or in a [thread](/docs/chat/javascript/threads/).
    */
   @Input() mode: 'thread' | 'main' = 'main';
   /**
-   * If true, users can select multiple files to upload. If no value is provided, it is set from the [`MessageInputConfigService`](/chat/docs/sdk/angular/services/MessageInputConfigService/).
+   * If true, users can select multiple files to upload. If no value is provided, it is set from the [`MessageInputConfigService`](/docs/chat/sdk/angular/services/MessageInputConfigService/).
    */
   @Input() isMultipleFileUploadEnabled: boolean | undefined;
   /**
@@ -95,7 +95,7 @@ export class MessageInputComponent
    */
   @Input() sendMessage$: Observable<void> | undefined;
   /**
-   * In `desktop` mode the `Enter` key will trigger message sending, in `mobile` mode the `Enter` key will insert a new line to the message input. If no value is provided, it is set from the [`MessageInputConfigService`](/chat/docs/sdk/angular/services/MessageInputConfigService/).
+   * In `desktop` mode the `Enter` key will trigger message sending, in `mobile` mode the `Enter` key will insert a new line to the message input. If no value is provided, it is set from the [`MessageInputConfigService`](/docs/chat/sdk/angular/services/MessageInputConfigService/).
    */
   @Input() inputMode: 'desktop' | 'mobile';
   /**
@@ -103,7 +103,7 @@ export class MessageInputComponent
    */
   @Input() autoFocus = true;
   /**
-   * By default the input will react to changes in `messageToEdit$` from [`MessageActionsService`](/chat/docs/sdk/angular/services/MessageActionsService/) and display the message to be edited (taking into account the current `mode`).
+   * By default the input will react to changes in `messageToEdit$` from [`MessageActionsService`](/docs/chat/sdk/angular/services/MessageActionsService/) and display the message to be edited (taking into account the current `mode`).
    *
    * If you don't need that behavior, you can turn this of with this flag. In that case you should create your own edit message UI.
    */
@@ -131,7 +131,7 @@ export class MessageInputComponent
    *   - If the user clears the message input, or sends the message, undefined is emitted.
    *   - If active channel changes, nothing is emitted.
    *
-   * To save and fetch message drafts, you can use the [Stream message drafts API](/chat/docs/javascript/drafts/).
+   * To save and fetch message drafts, you can use the [Stream message drafts API](/docs/chat/javascript/drafts/).
    *
    * Message draft only works for new messages, nothing is emitted when input is in edit mode (if `message` input is set).
    *

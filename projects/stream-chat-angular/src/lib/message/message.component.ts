@@ -49,7 +49,7 @@ import { getMessageTranslation } from '../get-message-translation';
 import { watchReadBy } from '../read-by';
 
 /**
- * The `Message` component displays a message with additional information such as sender and date, and enables [interaction with the message (i.e. edit or react)](/chat/docs/sdk/angular/concepts/message-interactions/).
+ * The `Message` component displays a message with additional information such as sender and date, and enables [interaction with the message (i.e. edit or react)](/docs/chat/sdk/angular/concepts/message-interactions/).
  */
 @Component({
   selector: 'stream-message',
@@ -65,11 +65,11 @@ export class MessageComponent
    */
   @Input() message: LocalMessage | undefined;
   /**
-   * The channel of the message, it's used to display who read the message. The [`MessageList`](/chat/docs/sdk/angular/components/MessageListComponent/) component automatically sets this.
+   * The channel of the message, it's used to display who read the message. The [`MessageList`](/docs/chat/sdk/angular/components/MessageListComponent/) component automatically sets this.
    */
   @Input() channel: Channel | undefined;
   /**
-   * The list of [channel capabilities](/chat/docs/node/chat-permission-policies/) that are enabled for the current user, the list of [supported interactions](/chat/docs/sdk/angular/concepts/message-interactions/) can be found in our message interaction guide. Unathorized actions won't be displayed on the UI. The [`MessageList`](/chat/docs/sdk/angular/components/MessageListComponent/) component automatically sets this based on [channel capabilities](/chat/docs/node/chat-permission-policies/).
+   * The list of [channel capabilities](/docs/chat/node/chat-permission-policies/) that are enabled for the current user, the list of [supported interactions](/docs/chat/sdk/angular/concepts/message-interactions/) can be found in our message interaction guide. Unathorized actions won't be displayed on the UI. The [`MessageList`](/docs/chat/sdk/angular/components/MessageListComponent/) component automatically sets this based on [channel capabilities](/docs/chat/node/chat-permission-policies/).
    */
   @Input() enabledMessageActions: string[] = [];
   /**
@@ -77,7 +77,7 @@ export class MessageComponent
    */
   @Input() isLastSentMessage: boolean | undefined;
   /**
-   * Determines if the message is being dispalyed in a channel or in a [thread](/chat/docs/javascript/threads/).
+   * Determines if the message is being dispalyed in a channel or in a [thread](/docs/chat/javascript/threads/).
    */
   @Input() mode: 'thread' | 'main' = 'main';
   /**

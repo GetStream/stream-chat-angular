@@ -67,10 +67,10 @@ export class ChannelService {
    */
   hasMoreChannels$: Observable<boolean>;
   /**
-   * Emits the currently loaded and [watched](/chat/docs/javascript/creating-channels/) channel list.
+   * Emits the currently loaded and [watched](/docs/chat/javascript/creating-channels/) channel list.
    *
    * :::important
-   * If you want to subscribe to channel events, you need to manually reenter Angular's change detection zone, our [Change detection guide](/chat/docs/sdk/angular/concepts/change-detection/) explains this in detail.
+   * If you want to subscribe to channel events, you need to manually reenter Angular's change detection zone, our [Change detection guide](/docs/chat/sdk/angular/concepts/change-detection/) explains this in detail.
    * :::
    */
   channels$: Observable<Channel[] | undefined>;
@@ -82,7 +82,7 @@ export class ChannelService {
    * Emits the currently active channel.
    *
    * :::important
-   * If you want to subscribe to channel events, you need to manually reenter Angular's change detection zone, our [Change detection guide](/chat/docs/sdk/angular/concepts/change-detection/) explains this in detail.
+   * If you want to subscribe to channel events, you need to manually reenter Angular's change detection zone, our [Change detection guide](/docs/chat/sdk/angular/concepts/change-detection/) explains this in detail.
    * :::
    *
    * The active channel will always be marked as read when a new message is received
@@ -137,9 +137,9 @@ export class ChannelService {
    */
   latestMessageDateByUserByChannels$: Observable<{ [key: string]: Date }>;
   /**
-   * If you're using [semantic filters for moderation](/moderation/docs/node/) you can set up rules for bouncing messages.
+   * If you're using [semantic filters for moderation](/docs/moderation/node/) you can set up rules for bouncing messages.
    *
-   * If a message is bounced, it will be emitted via this `Observable`. The built-in [`MessageBouncePrompt` component](/chat/docs/sdk/angular/components/MessageBouncePromptComponent/) will display the bounce option to the user if a bounced message is clicked.
+   * If a message is bounced, it will be emitted via this `Observable`. The built-in [`MessageBouncePrompt` component](/docs/chat/sdk/angular/components/MessageBouncePromptComponent/) will display the bounce option to the user if a bounced message is clicked.
    */
   bouncedMessage$: BehaviorSubject<LocalMessage | undefined>;
   /**
@@ -155,9 +155,9 @@ export class ChannelService {
    */
   activeChannelUnreadCount?: number;
   /**
-   * Custom event handler to call if a new message received from a channel that is not being watched, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels)
+   * Custom event handler to call if a new message received from a channel that is not being watched, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels)
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customNewMessageNotificationHandler?: (
     clientEvent: ClientEvent,
@@ -167,9 +167,9 @@ export class ChannelService {
     ) => void
   ) => void;
   /**
-   * Custom event handler to call when the user is added to a channel, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call when the user is added to a channel, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customAddedToChannelNotificationHandler?: (
     clientEvent: ClientEvent,
@@ -179,9 +179,9 @@ export class ChannelService {
     ) => void
   ) => void;
   /**
-   * Custom event handler to call when the user is removed from a channel, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call when the user is removed from a channel, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customRemovedFromChannelNotificationHandler?: (
     clientEvent: ClientEvent,
@@ -191,9 +191,9 @@ export class ChannelService {
     ) => void
   ) => void;
   /**
-   * Custom event handler to call when a channel is deleted, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call when a channel is deleted, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customChannelDeletedHandler?: (
     event: Event,
@@ -207,9 +207,9 @@ export class ChannelService {
     parentMessageSetter: (message: LocalMessage | undefined) => void
   ) => void;
   /**
-   * Custom event handler to call when a channel is updated, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call when a channel is updated, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customChannelUpdatedHandler?: (
     event: Event,
@@ -223,9 +223,9 @@ export class ChannelService {
     parentMessageSetter: (message: LocalMessage | undefined) => void
   ) => void;
   /**
-   * Custom event handler to call when a channel is truncated, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call when a channel is truncated, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customChannelTruncatedHandler?: (
     event: Event,
@@ -239,9 +239,9 @@ export class ChannelService {
     parentMessageSetter: (message: LocalMessage | undefined) => void
   ) => void;
   /**
-   * Custom event handler to call when a channel becomes hidden, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call when a channel becomes hidden, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customChannelHiddenHandler?: (
     event: Event,
@@ -255,9 +255,9 @@ export class ChannelService {
     parentMessageSetter: (message: LocalMessage | undefined) => void
   ) => void;
   /**
-   * Custom event handler to call when a channel becomes visible, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call when a channel becomes visible, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customChannelVisibleHandler?: (
     event: Event,
@@ -271,9 +271,9 @@ export class ChannelService {
     parentMessageSetter: (message: LocalMessage | undefined) => void
   ) => void;
   /**
-   * Custom event handler to call if a new message received from a channel that is being watched, provide an event handler if you want to override the [default channel list ordering](/chat/docs/sdk/angular/services/ChannelService/#channels).
+   * Custom event handler to call if a new message received from a channel that is being watched, provide an event handler if you want to override the [default channel list ordering](/docs/chat/sdk/angular/services/ChannelService/#channels).
    *
-   * If you're adding a new channel, make sure that it's a [watched](/chat/docs/javascript/creating-channels/) channel.
+   * If you're adding a new channel, make sure that it's a [watched](/docs/chat/javascript/creating-channels/) channel.
    */
   customNewMessageHandler?: (
     event: Event,
@@ -621,7 +621,7 @@ export class ChannelService {
    * Sets the given `channel` as active and marks it as read.
    * If the channel wasn't previously part of the channel, it will be added to the beginning of the list.
    *
-   * The channel has to be [watched](/chat/docs/javascript/creating-channels/) before calling this method (channels returned by `channelService.channels$` are always watched). If you have a channel that isn't watched yet, call `await channel.watch()` first.
+   * The channel has to be [watched](/docs/chat/javascript/creating-channels/) before calling this method (channels returned by `channelService.channels$` are always watched). If you have a channel that isn't watched yet, call `await channel.watch()` first.
    * @param channel
    */
   setAsActiveChannel(channel: Channel) {
@@ -842,7 +842,7 @@ export class ChannelService {
   }
 
   /**
-   * Queries the channels with the given filters, sorts and options. More info about [channel querying](/chat/docs/javascript/query-channels/) can be found in the platform documentation. By default the first channel in the list will be set as active channel and will be marked as read.
+   * Queries the channels with the given filters, sorts and options. More info about [channel querying](/docs/chat/javascript/query-channels/) can be found in the platform documentation. By default the first channel in the list will be set as active channel and will be marked as read.
    * @param filters
    * @param sort The sort in the format expected by stream-chat, for example `[{ field: 'last_message_at', direction: -1 }]`
    * @param options
@@ -878,7 +878,7 @@ export class ChannelService {
   }
 
   /**
-   * Queries the channels with the given query function. More info about [channel querying](/chat/docs/javascript/query-channels/) can be found in the platform documentation.
+   * Queries the channels with the given query function. More info about [channel querying](/docs/chat/javascript/query-channels/) can be found in the platform documentation.
    * @param query
    * @param options
    * @param options.shouldSetActiveChannel The `shouldSetActiveChannel` specifies if the first channel in the result should be selected as the active channel or not. Default is `true`.
@@ -897,7 +897,7 @@ export class ChannelService {
   }
 
   /**
-   * Resets the `activeChannel$`, `channels$` and `activeChannelMessages$` Observables. Useful when disconnecting a chat user, use in combination with [`disconnectUser`](/chat/docs/sdk/angular/services/ChatClientService/#disconnectuser).
+   * Resets the `activeChannel$`, `channels$` and `activeChannelMessages$` Observables. Useful when disconnecting a chat user, use in combination with [`disconnectUser`](/docs/chat/sdk/angular/services/ChatClientService/#disconnectuser).
    */
   reset() {
     this.deselectActiveChannel();
@@ -913,7 +913,7 @@ export class ChannelService {
   }
 
   /**
-   * Loads the next page of channels. The page size can be set in the [query option](/chat/docs/javascript/query-channels/#query-options) object.
+   * Loads the next page of channels. The page size can be set in the [query option](/docs/chat/javascript/query-channels/#query-options) object.
    */
   async loadMoreChannels() {
     await this.queryChannels(false, 'next-page');
@@ -1090,8 +1090,8 @@ export class ChannelService {
   }
 
   /**
-   * Uploads files to the channel. If you want to know more about [file uploads](/chat/docs/javascript/file-uploads/) check out the platform documentation.
-   * @param uploads the attachments to upload (output of the [`AttachmentService`](/chat/docs/sdk/angular/services/AttachmentService/))
+   * Uploads files to the channel. If you want to know more about [file uploads](/docs/chat/javascript/file-uploads/) check out the platform documentation.
+   * @param uploads the attachments to upload (output of the [`AttachmentService`](/docs/chat/sdk/angular/services/AttachmentService/))
    * @returns the result of file upload requests
    */
   async uploadAttachments(
@@ -1173,8 +1173,8 @@ export class ChannelService {
   }
 
   /**
-   * Deletes an uploaded file by URL. If you want to know more about [file uploads](/chat/docs/javascript/file-uploads/) check out the platform documentation
-   * @param attachmentUpload Attachment to be deleted (output of the [`AttachmentService`](/chat/docs/sdk/angular/services/AttachmentService/))
+   * Deletes an uploaded file by URL. If you want to know more about [file uploads](/docs/chat/javascript/file-uploads/) check out the platform documentation
+   * @param attachmentUpload Attachment to be deleted (output of the [`AttachmentService`](/docs/chat/sdk/angular/services/AttachmentService/))
    */
   async deleteAttachment(attachmentUpload: AttachmentUpload) {
     const channel = this.activeChannelSubject.getValue()!;
@@ -1188,7 +1188,7 @@ export class ChannelService {
   }
 
   /**
-   * Returns the autocomplete options for current channel members. If member_count is equal to the number of members in the channel, it returns the channel members, otherwise sends a [search request](/chat/docs/javascript/query-members/#paginating-channel-members) with the given search term.
+   * Returns the autocomplete options for current channel members. If member_count is equal to the number of members in the channel, it returns the channel members, otherwise sends a [search request](/docs/chat/javascript/query-members/#paginating-channel-members) with the given search term.
    * @param searchTerm Text to search for in the names of members
    * @returns The list of members matching the search filter
    */
@@ -1902,8 +1902,8 @@ export class ChannelService {
   }
 
   /**
-   * Get the last 1200 reactions of a message in the current active channel. If you need to fetch more reactions please use the [following endpoint](/chat/docs/javascript/send-reaction/#paginating-reactions).
-   * @deprecated use [`messageReactionsService.queryReactions()`](/chat/docs/sdk/angular/services/MessageReactionsService/#queryreactions) instead
+   * Get the last 1200 reactions of a message in the current active channel. If you need to fetch more reactions please use the [following endpoint](/docs/chat/javascript/send-reaction/#paginating-reactions).
+   * @deprecated use [`messageReactionsService.queryReactions()`](/docs/chat/sdk/angular/services/MessageReactionsService/#queryreactions) instead
    * @param messageId
    * @returns all reactions of a message
    */

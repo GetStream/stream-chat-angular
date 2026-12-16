@@ -6,9 +6,9 @@ import { Subscription } from 'rxjs';
 import { MessageActionsService } from '../message-actions.service';
 
 /**
- * The component watches for the [`channelService.bouncedMessage$` stream](/chat/docs/sdk/angular/services/ChannelService/#bouncedmessage) and opens the bounce modal if a message is emitted.
+ * The component watches for the [`channelService.bouncedMessage$` stream](/docs/chat/sdk/angular/services/ChannelService/#bouncedmessage) and opens the bounce modal if a message is emitted.
  *
- * To bounce messages, you need to set up [semantic filters for moderation](/moderation/docs/node/configuration/policies/).
+ * To bounce messages, you need to set up [semantic filters for moderation](/docs/moderation/node/configuration/policies/).
  */
 @Component({
   selector: 'stream-message-bounce-prompt',

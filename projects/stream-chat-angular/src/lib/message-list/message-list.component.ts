@@ -63,7 +63,7 @@ export class MessageListComponent
   implements AfterViewChecked, OnChanges, OnInit, OnDestroy, AfterViewInit
 {
   /**
-   * Determines if the message list should display channel messages or [thread messages](/chat/docs/javascript/threads/).
+   * Determines if the message list should display channel messages or [thread messages](/docs/chat/javascript/threads/).
    */
   @Input() mode: 'main' | 'thread' = 'main';
   /**
